@@ -15,6 +15,17 @@ Podcasts work differently from other marketing channels:
 - **Content multiplier** — Each episode yields 10-20 content pieces (see content-repurposing skill)
 - **SEO value** — Transcripts and show notes rank for long-tail keywords
 
+### B2B Mode (podcast as a pipeline channel)
+
+Use when the show exists to reach buyers at named accounts, not to build a mass audience.
+- **Go/no-go first.** Launch only with a host who has protected time, an owner for editing and publishing, and 8-12 episodes recorded or booked. Otherwise guest on other shows for a quarter; an abandoned feed stays public.
+- **Book guests for fit, not followers:** target accounts, customers, partners, credible practitioners with something new to say. Check with sales before inviting anyone in an open deal; no selling on the mic.
+- **Downloads are file requests, not people.** Score the show on guests who became opportunities, listeners inside target accounts, episodes sales sends into deals, and influenced pipeline.
+- **Written release before recording** (where it may be used, for how long, quote approval, takedown). Recording-consent law varies by location.
+- **Disclose material connections in the audio** (sponsors, paid guest spots, investors, affiliates) near the claim (FTC 16 CFR 255.5); show notes alone miss most listeners.
+- **Proofread the transcript**: speech-to-text mangles product and people names, and the text is what search and AI answers quote.
+- **Qualify a show before guesting on it**: if its last 12 months of guests look like your buyers, the audience probably does too.
+
 ## Episode Structure
 
 ### Interview Format (Most Common for Marketing)
@@ -52,7 +63,7 @@ Podcasts work differently from other marketing channels:
 
 **Rules:**
 - Record in WAV/AIFF, not MP3 (compress for delivery only)
-- Audio levels between -16 and -12 LUFS
+- Loudness about -16 LUFS integrated for stereo (-19 for mono), true peak at or below -1 dBTP
 - Remove long pauses, filler words, and background noise
 - Always have a backup recording (record locally + cloud)
 
@@ -151,7 +162,7 @@ Every episode should have optimized show notes:
 2. **Ask guests to share** — Provide pre-written social posts and audiograms
 3. **Personal network push** — Email contacts, post on all social channels
 4. **Apple Podcasts reviews** — Ask early listeners to leave reviews (affects ranking)
-5. **Submit to directories** — Apple, Spotify, Google, Amazon, Stitcher, Pocket Casts
+5. **Submit to directories** — Apple, Spotify, YouTube, Amazon, Pocket Casts, Overcast
 
 ### Growth Phase
 
@@ -233,6 +244,6 @@ When creating a podcast strategy:
 
 - Consistency beats quality for the first 20 episodes. Ship weekly, improve as you go.
 - Your first 10 episodes will not be great. That's normal. Keep going.
-- Downloads in the first 7 days are the metric that matters most (affects charts and sponsorship pricing).
+- For consumer shows selling sponsorships, 7-day downloads drive charts and pricing. For B2B shows, see B2B Mode.
 - Always record video, even if you only publish audio initially. Video podcasts on YouTube are growing rapidly.
 - Guest-driven shows grow faster than solo shows because of built-in cross-promotion.

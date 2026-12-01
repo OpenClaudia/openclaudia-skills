@@ -170,7 +170,7 @@ Examples:
 - Never keyword stuff - if it sounds unnatural, rewrite it
 
 **E-E-A-T Signals:**
-- **Experience:** Include first-hand observations, "In my experience...", "When I tested..."
+- **Experience:** Include first-hand observations only when the user or a named expert supplied them. Never write "In my experience" or "When I tested" for something nobody did; leave a [first-hand example needed] placeholder.
 - **Expertise:** Reference specific methodologies, use precise terminology, show deep knowledge
 - **Authoritativeness:** Cite authoritative sources (studies, official docs, industry leaders)
 - **Trustworthiness:** Acknowledge limitations, present balanced views, link to sources

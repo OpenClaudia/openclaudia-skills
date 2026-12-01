@@ -24,7 +24,7 @@ Before writing, understand:
 | **Proof points:** Testimonials, case studies, metrics? | Social proof section |
 | **Existing brand voice:** Formal, casual, technical? | Tone consistency |
 
-If the user doesn't provide all of these, ask for the critical ones (product, audience, goal) and make reasonable assumptions for the rest.
+If the user doesn't provide all of these, ask for the critical ones (product, audience, goal) and make reasonable assumptions for the rest, except proof: testimonials, customer counts, ratings, logos and result metrics come only from the user or a source you read. Otherwise write a labelled placeholder such as [TESTIMONIAL: real customer quote needed].
 
 ### Step 2: Choose the Page Structure
 
@@ -355,7 +355,7 @@ Social proof is the most persuasive element on the page. Layer multiple types:
 ```
 
 **Testimonial writing rules:**
-- Include specific outcomes ("40% more leads" > "more leads")
+- Include specific outcomes ("40% more leads" > "more leads"), only real ones used with the customer's permission. If a featured result beats what customers typically get, state the typical result beside it, and disclose any payment or free product given for a testimonial (FTC 16 CFR 255.2, Part 465).
 - Include name, role, company, and photo (real > stock)
 - Match testimonials to the objection they overcome
 - Put the most impressive testimonial closest to the CTA

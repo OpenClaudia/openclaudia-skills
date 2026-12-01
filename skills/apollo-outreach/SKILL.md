@@ -177,5 +177,7 @@ Format results as:
 - Apollo rate limits are strict (~600/hour). Batch requests and cache results.
 - Some endpoints require a paid plan. Handle 403 responses gracefully.
 - Never store or expose personal email addresses or phone numbers in outputs unless explicitly requested.
-- Respect opt-out lists and GDPR/CAN-SPAM compliance.
+- **Compliance:** CAN-SPAM covers B2B: a working opt-out and a postal address in every email, opt-outs honored within 10 business days. A "remove me" reply is an opt-out; suppress it on every sending domain the same day. An Apollo record is not consent: document a legitimate-interest assessment for EU/UK contacts, and for Canada (CASL) mail only conspicuously published addresses about the person's role.
+- Send cold outreach from a separate, warmed secondary domain, never the domain that carries invoices and password resets.
+- Judge outreach on replies and meetings, not opens. Filter auto-replies (`Auto-Submitted` header) before counting replies.
 - Use enrichment data for personalization, not for unsolicited spam.

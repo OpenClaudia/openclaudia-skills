@@ -255,6 +255,8 @@ curl -X POST https://api.resend.com/emails/batch \
 - **Domain verification required:** The `from` address domain must be verified in your Resend
   account. If you have not verified a domain, Resend provides a shared `onboarding@resend.dev`
   address for testing.
+- **Compliance (marketing mail):** Every non-transactional email carries a visible unsubscribe link, the sender's postal address, and an honest From and subject; CAN-SPAM has no B2B exemption. Send `List-Unsubscribe: <https://...>, <mailto:...>` and `List-Unsubscribe-Post: List-Unsubscribe=One-Click` in the Resend `headers` field. Gmail and Yahoo require one-click unsubscribe (RFC 8058), SPF, DKIM and DMARC, opt-outs honored within 2 days, and spam complaints under 0.3%. The unsubscribe endpoint acts on POST, never GET, because link scanners fetch every URL.
+- **Consent:** Mail only people who opted in. In the EU/UK and Canada (CASL), creating an account is not consent to marketing unless it was asked for separately.
 - **Rate limits:** Resend has rate limits depending on your plan. For large sequences, add a
   short delay between batch calls.
 - **No RESEND_API_KEY?** The skill works without it. All email content (subject lines, body copy,

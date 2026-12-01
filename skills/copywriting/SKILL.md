@@ -149,7 +149,7 @@ Use 1-2 power words per headline or CTA. Rotate to avoid repetition.
 
 ### Urgent
 - Short sentences. Fragments are fine.
-- Use time-bound language: "Today only", "Ends midnight", "Only 3 spots left".
+- Use time-bound language ("Today only", "Ends midnight", "Only 3 spots left") only when the deadline or limit is real and enforced. A countdown that resets is a deceptive claim.
 - Bold the most important phrases.
 - Suitable for: Sales, launches, limited offers, flash deals.
 
@@ -203,4 +203,4 @@ Always deliver:
 - No social proof anywhere on the page.
 - Burying the CTA below the fold with no early CTA.
 - Using jargon the target audience does not understand.
-- Making claims without proof (testimonials, data, case studies).
+- Making claims without proof. Every number needs a source you can show. Testimonials must be real and permissioned (FTC 16 CFR Part 465); otherwise write a [customer quote] placeholder.

@@ -139,7 +139,7 @@ Our top affiliates earn ${X,XXX}/month. Want me to send you details?
 | Conversion rate | Sales / Clicks | 2-10% | Improve landing page, offer, or targeting |
 | Avg. order value | Revenue / Orders | Varies | Upsell/cross-sell offers for affiliates |
 | Revenue per affiliate | Total revenue / Active affiliates | Varies | Recruit higher-quality affiliates |
-| Payback period | Commission / Customer LTV | <6 months | Adjust rates or target higher-LTV segments |
+| Payback period | (Commission + bonuses + fees per customer) / monthly gross margin per customer | <6 months | Adjust rates or target higher-LTV segments |
 
 ### Affiliate Activation
 
@@ -171,12 +171,12 @@ Day 30: If no activity, "Is {Product} still a fit?" email
 
 ### FTC Disclosure Requirements
 
-All affiliates must disclose their financial relationship:
+All affiliates must disclose their financial relationship. The brand shares liability for an affiliate's missing disclosure or false claim: require disclosure in the agreement, spot-check live content, and remove affiliates who do not fix it.
 
 ```
 Required disclosures:
 - Blog: "This post contains affiliate links. I may earn a commission..."
-- Social: "#ad" or "#affiliate" clearly visible
+- Social: "#ad", "Sponsored" or plain words ("I earn a commission") at the start of the caption, above the "more" cut; "#affiliate" alone is not enough. Turn on the platform's paid-partnership label as well, not instead.
 - Video: Verbal disclosure + on-screen text
 - Email: "This email contains affiliate links"
 ```

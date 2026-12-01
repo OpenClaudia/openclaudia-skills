@@ -303,6 +303,8 @@ Every lead magnet needs a dedicated landing page optimized for conversion.
 
 ### Single Opt-In Flow (Higher Conversion)
 
+**Consent before nurture:** For EU/UK visitors, a download is not permission to send marketing. Add a separate, unticked checkbox for the nurture sequence and send pitch emails only to people who ticked it; deliver the file either way. US emails still need an unsubscribe link and a postal address.
+
 1. User submits email on landing page
 2. Immediately redirect to download/thank-you page
 3. Simultaneously send email with download link (backup delivery)
@@ -452,4 +454,4 @@ Choose the right lead magnet based on your goals:
 3. **CTA button text**: "Download" vs "Get Instant Access" vs "Send Me the [Type]"
 4. **Social proof**: Add download count or testimonial
 5. **Preview**: Show a mockup/preview of the lead magnet
-6. **Urgency**: "Limited time" or "Updated for [current year]"
+6. **Urgency**: "Updated for [current year]", or a deadline only if the offer really ends then
