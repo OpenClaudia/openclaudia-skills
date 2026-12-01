@@ -70,7 +70,7 @@ curl -s -X POST \
   -H "developer-token: ${GOOGLE_ADS_DEVELOPER_TOKEN}" \
   -H "Content-Type: application/json" \
   -d '{
-    "query": "SELECT campaign.name, campaign.status, metrics.impressions, metrics.clicks, metrics.ctr, metrics.average_cpc, metrics.cost_micros, metrics.conversions, metrics.cost_per_conversion, metrics.conversions_value FROM campaign WHERE segments.date DURING LAST_30_DAYS AND campaign.status != REMOVED ORDER BY metrics.cost_micros DESC"
+    "query": "SELECT campaign.name, campaign.status, metrics.impressions, metrics.clicks, metrics.ctr, metrics.average_cpc, metrics.cost_micros, metrics.conversions, metrics.cost_per_conversion, metrics.conversions_value FROM campaign WHERE segments.date DURING LAST_30_DAYS ORDER BY metrics.cost_micros DESC"
   }'
 ```
 
@@ -110,7 +110,7 @@ curl -s -X POST \
   -H "developer-token: ${GOOGLE_ADS_DEVELOPER_TOKEN}" \
   -H "Content-Type: application/json" \
   -d '{
-    "query": "SELECT ad_group_criterion.keyword.text, ad_group_criterion.keyword.match_type, ad_group_criterion.quality_info.quality_score, metrics.impressions, metrics.clicks, metrics.ctr, metrics.average_cpc, metrics.cost_micros, metrics.conversions, metrics.conversions_value FROM keyword_view WHERE segments.date DURING LAST_30_DAYS AND ad_group_criterion.status != REMOVED ORDER BY metrics.cost_micros DESC LIMIT 50"
+    "query": "SELECT ad_group_criterion.keyword.text, ad_group_criterion.keyword.match_type, ad_group_criterion.quality_info.quality_score, metrics.impressions, metrics.clicks, metrics.ctr, metrics.average_cpc, metrics.cost_micros, metrics.conversions, metrics.conversions_value FROM keyword_view WHERE segments.date DURING LAST_30_DAYS ORDER BY metrics.cost_micros DESC LIMIT 50"
   }'
 ```
 
@@ -144,7 +144,7 @@ curl -s -X POST \
   -H "developer-token: ${GOOGLE_ADS_DEVELOPER_TOKEN}" \
   -H "Content-Type: application/json" \
   -d '{
-    "query": "SELECT campaign.name, ad_group.name, ad_group.status, metrics.impressions, metrics.clicks, metrics.ctr, metrics.average_cpc, metrics.cost_micros, metrics.conversions FROM ad_group WHERE segments.date DURING LAST_30_DAYS AND ad_group.status != REMOVED ORDER BY metrics.cost_micros DESC LIMIT 50"
+    "query": "SELECT campaign.name, ad_group.name, ad_group.status, metrics.impressions, metrics.clicks, metrics.ctr, metrics.average_cpc, metrics.cost_micros, metrics.conversions FROM ad_group WHERE segments.date DURING LAST_30_DAYS ORDER BY metrics.cost_micros DESC LIMIT 50"
   }'
 ```
 
@@ -181,7 +181,7 @@ curl -s -X POST \
   -H "developer-token: ${GOOGLE_ADS_DEVELOPER_TOKEN}" \
   -H "Content-Type: application/json" \
   -d '{
-    "query": "SELECT campaign.name, metrics.conversions, metrics.conversions_value, metrics.cost_micros, metrics.conversions_from_interactions_rate, metrics.value_per_conversion FROM campaign WHERE segments.date DURING LAST_30_DAYS AND campaign.status = ENABLED ORDER BY metrics.conversions DESC"
+    "query": "SELECT campaign.name, campaign.status, metrics.conversions, metrics.conversions_value, metrics.cost_micros, metrics.conversions_from_interactions_rate, metrics.value_per_conversion FROM campaign WHERE segments.date DURING LAST_30_DAYS ORDER BY metrics.conversions DESC"
   }'
 ```
 
@@ -293,13 +293,14 @@ When asked for a full ads report:
 ### Common GAQL Mistakes
 
 - Missing `WHERE segments.date DURING ...` (required for most metric queries)
-- Using `REMOVED` status filter incorrectly
+- Filtering a date-ranged metric query on status (`!= REMOVED`, `= ENABLED`): status is today's value, so anything paused or removed during the period drops out and totals stop matching billing
 - Forgetting to handle `costMicros` division by 1,000,000
 - Requesting incompatible resource + segment combinations
 
 ## Tips
 
-- Always filter out REMOVED campaigns/ad groups/keywords
+- Never filter metric queries on status. Select the status field, and drop rows with zero impressions after the query. Filter on status only to answer "what is live now"
+- Judge a change against the trailing 6-8 periods, and recommend action only when a metric falls outside that range. Facts (overspend, broken tracking, a disapproval) are acted on immediately
 - Use `searchStream` instead of `search` for large result sets (no pagination needed)
 - Cache results when building multi-section reports
 - Quality Score of 0 means "not enough data" -- treat as null

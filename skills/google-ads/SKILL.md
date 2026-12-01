@@ -71,7 +71,7 @@ Display URL path 2 (max 15 characters): [Offer or category]
 3. **Include a clear CTA**: "Get Quote", "Start Free Trial", "Book Demo", "Shop Now"
 4. **Add urgency when truthful**: "Limited Time", "Ends Sunday", "Only 3 Left"
 5. **Front-load value**: Put the most compelling word first in each headline
-6. **Never exceed character limits** -- count every character including spaces
+6. **Never exceed character limits** -- count every character including spaces. A line over the limit is rewritten or dropped, never cut to fit. Google counts CJK (Chinese, Japanese, Korean) characters as 2
 7. **Use title case** for headlines, sentence case for descriptions
 8. **Avoid exclamation marks in headlines** (Google may disapprove)
 9. **Do not repeat the same phrase** across headlines or descriptions
@@ -102,7 +102,7 @@ Pin only when necessary:
 - [ ] All 15 headlines make sense standalone and in any combination
 - [ ] No two headlines are semantically identical
 - [ ] At least 3 headlines include the primary keyword or close variant
-- [ ] Ad strength indicator target: "Excellent"
+- [ ] Ad Strength is a checklist for asset variety, not a target: Google does not use it in Ad Rank. Judge copy on impression-weighted CTR and conversion rate within the ad group
 - [ ] Each description is self-contained (not dependent on a specific headline)
 
 ## Step 4: Display Ad Copy
