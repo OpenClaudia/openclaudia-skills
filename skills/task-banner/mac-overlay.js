@@ -25,8 +25,6 @@ function run(argv) {
   var allScreens  = argv[11] === 'true';
   var screenIdx   = (argv[12] !== undefined && argv[12] !== '') ? parseInt(argv[12], 10) : -1;
   var env = $.NSProcessInfo.processInfo.environment;
-  var clickCommandValue = env.objectForKey($('PEON_CLICK_COMMAND'));
-  var clickCommand = clickCommandValue && !clickCommandValue.isNil() ? ObjC.unwrap(clickCommandValue) : '';
   var cmuxFocusHelperValue = env.objectForKey($('PEON_CMUX_FOCUS_HELPER'));
   var cmuxFocusCliValue = env.objectForKey($('PEON_CMUX_FOCUS_CLI'));
   var cmuxFocusSocketValue = env.objectForKey($('PEON_CMUX_FOCUS_SOCKET'));
@@ -77,20 +75,6 @@ function run(argv) {
       return false;
     }
 
-    function runClickCommand(command) {
-      if (!command) return false;
-      try {
-        var task = $.NSTask.alloc.init;
-        task.setLaunchPath($('/bin/bash'));
-        task.setArguments($(['-lc', command]));
-        task.launch;
-        task.waitUntilExit;
-        return task.terminationStatus === 0;
-      } catch(e) {
-        return false;
-      }
-    }
-
     function runCmuxFocusTask() {
       if (!cmuxFocusHelper || !cmuxFocusCli || !cmuxFocusSurface) return false;
       try {
@@ -126,16 +110,6 @@ function run(argv) {
               return;
             }
 
-            if (clickCommand) {
-              activateBundle(bundleId);
-              runClickCommand(clickCommand);
-              $.NSDistributedNotificationCenter.defaultCenter.postNotificationNameObject($(dismissNotificationName), $.NSString.string);
-              $.NSTimer.scheduledTimerWithTimeIntervalTargetSelectorUserInfoRepeats(
-                0.05, $.NSApp, 'terminate:', null, false
-              );
-              return;
-            }
-
             // iTerm2: raise the specific window containing our session
             if (sessionTty && bundleId === 'com.googlecode.iterm2') {
               var task = $.NSTask.alloc.init;
@@ -144,7 +118,7 @@ function run(argv) {
                 'var iTerm=Application("iTerm2");var ws=iTerm.windows();var f=0;' +
                 'for(var w=0;w<ws.length&&!f;w++){var ts=ws[w].tabs();' +
                 'for(var t=0;t<ts.length&&!f;t++){var ss=ts[t].sessions();' +
-                'for(var s=0;s<ss.length&&!f;s++){try{if(ss[s].tty()==="' + sessionTty + '")' +
+                'for(var s=0;s<ss.length&&!f;s++){try{if(ss[s].tty()===' + JSON.stringify(sessionTty) + ')' +
                 '{ts[t].select();ss[s].select();var wn=ws[w].name();' +
                 'var se=Application("System Events");var sw=se.processes["iTerm2"].windows();' +
                 'for(var i=0;i<sw.length;i++){try{if(sw[i].name()===wn){sw[i].actions["AXRaise"].perform();break}}catch(e2){}}' +
@@ -179,7 +153,7 @@ function run(argv) {
                   'var iTerm=Application("iTerm2");var ws=iTerm.windows();var f=0;' +
                   'for(var w=0;w<ws.length&&!f;w++){var ts=ws[w].tabs();' +
                   'for(var t=0;t<ts.length&&!f;t++){var ss=ts[t].sessions();' +
-                  'for(var s=0;s<ss.length&&!f;s++){try{if(ss[s].tty()==="' + sessionTty + '")' +
+                  'for(var s=0;s<ss.length&&!f;s++){try{if(ss[s].tty()===' + JSON.stringify(sessionTty) + ')' +
                   '{ts[t].select();ss[s].select();ws[w].index=1;f=1}}catch(e){}}}}'
                 ]));
                 task.launch;
