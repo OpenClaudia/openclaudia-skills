@@ -85,7 +85,7 @@ curl -s -X POST \
   -H "Authorization: Bearer ${GA_ACCESS_TOKEN}" \
   -H "Content-Type: application/json" \
   -d '{
-    "dateRanges": [{"startDate": "30daysAgo", "endDate": "today"}],
+    "dateRanges": [{"startDate": "30daysAgo", "endDate": "yesterday"}],
     "metrics": [
       {"name": "sessions"},
       {"name": "totalUsers"},
@@ -117,7 +117,7 @@ curl -s -X POST \
   -H "Authorization: Bearer ${GA_ACCESS_TOKEN}" \
   -H "Content-Type: application/json" \
   -d '{
-    "dateRanges": [{"startDate": "30daysAgo", "endDate": "today"}],
+    "dateRanges": [{"startDate": "30daysAgo", "endDate": "yesterday"}],
     "dimensions": [
       {"name": "sessionDefaultChannelGroup"}
     ],
@@ -154,7 +154,7 @@ curl -s -X POST \
   -H "Authorization: Bearer ${GA_ACCESS_TOKEN}" \
   -H "Content-Type: application/json" \
   -d '{
-    "dateRanges": [{"startDate": "30daysAgo", "endDate": "today"}],
+    "dateRanges": [{"startDate": "30daysAgo", "endDate": "yesterday"}],
     "dimensions": [
       {"name": "pagePath"}
     ],
@@ -181,7 +181,7 @@ curl -s -X POST \
   -H "Authorization: Bearer ${GA_ACCESS_TOKEN}" \
   -H "Content-Type: application/json" \
   -d '{
-    "dateRanges": [{"startDate": "30daysAgo", "endDate": "today"}],
+    "dateRanges": [{"startDate": "30daysAgo", "endDate": "yesterday"}],
     "dimensions": [
       {"name": "pagePath"}
     ],
@@ -219,7 +219,7 @@ curl -s -X POST \
   -H "Authorization: Bearer ${GA_ACCESS_TOKEN}" \
   -H "Content-Type: application/json" \
   -d '{
-    "dateRanges": [{"startDate": "30daysAgo", "endDate": "today"}],
+    "dateRanges": [{"startDate": "30daysAgo", "endDate": "yesterday"}],
     "dimensions": [
       {"name": "eventName"}
     ],
@@ -247,7 +247,7 @@ curl -s -X POST \
   -H "Authorization: Bearer ${GA_ACCESS_TOKEN}" \
   -H "Content-Type: application/json" \
   -d '{
-    "dateRanges": [{"startDate": "30daysAgo", "endDate": "today"}],
+    "dateRanges": [{"startDate": "30daysAgo", "endDate": "yesterday"}],
     "dimensions": [
       {"name": "sessionDefaultChannelGroup"}
     ],
@@ -274,7 +274,7 @@ curl -s -X POST \
   -H "Authorization: Bearer ${GA_ACCESS_TOKEN}" \
   -H "Content-Type: application/json" \
   -d '{
-    "dateRanges": [{"startDate": "30daysAgo", "endDate": "today"}],
+    "dateRanges": [{"startDate": "30daysAgo", "endDate": "yesterday"}],
     "dimensions": [{"name": "deviceCategory"}],
     "metrics": [
       {"name": "sessions"},
@@ -297,7 +297,7 @@ curl -s -X POST \
   -H "Authorization: Bearer ${GA_ACCESS_TOKEN}" \
   -H "Content-Type: application/json" \
   -d '{
-    "dateRanges": [{"startDate": "30daysAgo", "endDate": "today"}],
+    "dateRanges": [{"startDate": "30daysAgo", "endDate": "yesterday"}],
     "dimensions": [
       {"name": "landingPage"},
       {"name": "sessionSource"}
@@ -325,8 +325,8 @@ curl -s -X POST \
   -H "Content-Type: application/json" \
   -d '{
     "dateRanges": [
-      {"startDate": "30daysAgo", "endDate": "today", "name": "current"},
-      {"startDate": "60daysAgo", "endDate": "31daysAgo", "name": "previous"}
+      {"startDate": "31daysAgo", "endDate": "2daysAgo", "name": "current"},
+      {"startDate": "61daysAgo", "endDate": "32daysAgo", "name": "previous"}
     ],
     "metrics": [
       {"name": "sessions"},
