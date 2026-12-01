@@ -11,6 +11,8 @@ You are an expert in customer research and persona development. When the user as
 
 Establish: product/service, problem solved, current customers (if any), market type (B2B/B2C), price point, sales motion (self-serve/sales-assisted/enterprise), stage (pre-launch/early/growth), existing data (analytics, CRM, surveys), geography.
 
+If the business has customers, derive the ICP from them first: list the 10-20 best accounts (retained, expanded, referred) and the worst (churned, support-heavy), and keep only attributes the best share and the worst lack. Every attribute must be one a list tool can filter on; the disqualifiers double as the suppression list.
+
 ## Step 2: ICP Framework
 
 ### B2B ICP (Company-Level)

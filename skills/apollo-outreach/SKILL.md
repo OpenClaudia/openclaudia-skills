@@ -128,6 +128,12 @@ Score leads on:
 | Recency | 15% | How recently they started the role |
 | Signals | 10% | Hiring, funding, tech stack changes |
 
+Before scoring, drop anyone who should not be emailed:
+- Keep only contacts whose `email_status` is `verified`; catch-all and guessed addresses bounce and damage the sending domain.
+- Suppress existing customers, open deals, competitors, past unsubscribes and anyone already in a sequence.
+- One contact per company at a time; add a second only after the first sequence ends.
+- Re-verify any list older than a quarter.
+
 ### Step 5: Output Lead List
 
 Format results as:
