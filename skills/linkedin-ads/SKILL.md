@@ -284,7 +284,7 @@ Examples:
 
 | Metric | Benchmark | Action if Below |
 |---|---|---|
-| CTR (Sponsored Content, `landingPageClicks` / impressions) | 0.4-0.65% | Refresh creative, test new hooks. The API's `clicks` also counts likes, comments, shares and follows, which inflates CTR |
+| CTR (Sponsored Content) | 0.4-0.65% | Refresh creative, test new hooks. For traffic and conversion goals also read `landingPageClicks` / impressions: on engagement-objective campaigns the API's `clicks` includes social actions |
 | CTR (InMail) | 3-5% | Rewrite subject line, change sender |
 | Lead Gen Form completion | 10-15% | Reduce form fields, improve offer |
 | Conversion rate (landing page) | 2-5% | Improve landing page alignment |

@@ -17,7 +17,7 @@ Before building any campaign, establish:
 - **Budget**: Daily or lifetime? Total amount?
 - **Landing page**: Where does the ad drive traffic?
 - **Existing pixel data**: Do they have a Meta Pixel with event history?
-- **Special Ad Category**: Is the ad about credit or financial products, employment, housing, or social issues, elections or politics? If so, declare it at campaign creation; age, gender, narrow location and lookalike targeting are restricted. Settle this before planning audiences.
+- **Special Ad Category**: Declare it at campaign creation, before planning audiences. Credit/financial products, employment and housing: age, gender, narrow location and lookalike targeting are restricted. Social issues, elections or politics: the advertiser must be authorized and the ad carries a "Paid for by" disclaimer; rules vary by country.
 - **Creative assets**: Photos, videos, brand guidelines?
 
 If the user has not provided these, ask before proceeding.

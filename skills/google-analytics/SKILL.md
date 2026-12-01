@@ -335,8 +335,8 @@ curl -s -X POST \
   -H "Content-Type: application/json" \
   -d '{
     "dateRanges": [
-      {"startDate": "31daysAgo", "endDate": "2daysAgo", "name": "current"},
-      {"startDate": "61daysAgo", "endDate": "32daysAgo", "name": "previous"}
+      {"startDate": "30daysAgo", "endDate": "yesterday", "name": "current"},
+      {"startDate": "60daysAgo", "endDate": "31daysAgo", "name": "previous"}
     ],
     "metrics": [
       {"name": "sessions"},
