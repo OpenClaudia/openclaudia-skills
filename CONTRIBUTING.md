@@ -20,7 +20,8 @@ the terms depend on one thing: whether an agent can run the documented calls
 without paying.
 
 - **Free to use** — no paid plan, credits, or card needed for the calls the PR
-  documents. Merged free, same review as any other contribution.
+  documents. Merged free, same review as any other contribution. Signup or
+  trial credits that run out and then bill do not make a product free.
 - **Paid product** — any paid tier, credit pack, or subscription is needed to
   actually use it. The listing is sponsored: **$300, one-time, per skill.** Open
   the PR as usual and note it in the description.
