@@ -207,9 +207,9 @@ Every subject line needs a paired preview text. These work together as a unit.
 
 1. **Test one variable at a time.** If you test subject line AND preview text simultaneously,
    you cannot attribute the result.
-2. **Minimum sample size:** 1,000 per variant for statistical significance.
-3. **Wait time:** At least 4 hours before declaring a winner. 24 hours is better.
-4. **Winner threshold:** Declare a winner only with 95%+ statistical confidence.
+2. **Size the test before sending** from the baseline click rate and the smallest lift worth acting on (see ab-test-setup). If the list is too small, report the result as directional.
+3. **Judge on clicks or conversions, not opens.** Apple Mail Privacy Protection and link scanners register opens nobody made.
+4. **Fix the end time in advance (24-48h) and read the result once.** Stopping when it first looks significant produces false winners.
 5. **Document results.** Track what won and by how much. Build a subject line playbook.
 
 ### Recommended First A/B Tests
@@ -267,7 +267,7 @@ fi
 ### Sending an A/B Test (Different Subject Lines, Same Content)
 
 Use the Resend batch endpoint to send the same email body with different subject lines to
-different segments of your list. Split your recipient list into equal groups:
+different halves of your list. Assign each recipient to a variant at random, and send one email object per recipient: several addresses in one `to` array all see each other.
 
 ```bash
 source ~/.claude/.env.global 2>/dev/null
@@ -278,13 +278,13 @@ curl -X POST https://api.resend.com/emails/batch \
     "emails": [
       {
         "from": "Your Name <you@yourdomain.com>",
-        "to": ["segment-a-recipient1@example.com", "segment-a-recipient2@example.com"],
+        "to": ["recipient1@example.com"],
         "subject": "Subject Line Variant A",
         "html": "<p>Same email body for both variants</p>"
       },
       {
         "from": "Your Name <you@yourdomain.com>",
-        "to": ["segment-b-recipient1@example.com", "segment-b-recipient2@example.com"],
+        "to": ["recipient2@example.com"],
         "subject": "Subject Line Variant B",
         "html": "<p>Same email body for both variants</p>"
       }
@@ -293,8 +293,8 @@ curl -X POST https://api.resend.com/emails/batch \
 ```
 
 Keep the email body identical between variants so that any difference in engagement can be
-attributed to the subject line. Track the returned `id` values to compare open and click
-rates in your Resend dashboard.
+attributed to the subject line. Track the returned `id` values per variant to compare click
+rates in your Resend dashboard (up to 100 emails per batch call).
 
 ## Output Format
 
