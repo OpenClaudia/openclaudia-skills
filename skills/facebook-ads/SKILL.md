@@ -130,7 +130,7 @@ Campaign: [Product] - A/B Test - [Variable]
   Ad Set B (Variant): [Identical audience, changed variable only]
 ```
 
-**Rules**: One variable per test. Run 7+ days or 1,000+ impressions per variant. Need 100+ conversions per variant for 95% significance. Kill clear losers early (2x+ CPA after 500+ impressions).
+**Rules**: One variable per test. Run 7+ days or 1,000+ impressions per variant. Need 100+ conversions per variant for 95% significance. Stop a variant early only for a broken ad or a guardrail breach (spend with zero conversions past 3x target CPA), never on an early CPA read.
 
 ## Step 6: Budget Allocation
 
@@ -167,7 +167,7 @@ AUDIENCES: [Full targeting details per audience]
 AD CREATIVE: [Full copy per format with character counts]
 A/B TEST PLAN: [Priorities with timeline]
 BUDGET ALLOCATION: [Funnel stage breakdown]
-MEASUREMENT: [KPIs, benchmarks, reporting cadence]
+MEASUREMENT: [KPIs, benchmarks, reporting cadence, attribution window named on every conversion number. The default 7-day click + 1-day view counts conversions that would have happened anyway; show a click-only window beside it and use Conversion Lift for the incremental count]
 ```
 
 Always include character counts. Flag text exceeding limits. Provide 2-3 creative variations per format. Include placement-specific tips for Instagram vs. Facebook feed vs. Stories vs. Reels.

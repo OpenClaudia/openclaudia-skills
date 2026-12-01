@@ -112,7 +112,7 @@ A comprehensive collection of marketing tactics organized by category. Use this 
 
 42. **Google Ads on high-intent keywords** -- Target "best [category]", "[competitor] alternative", "how to [problem you solve]".
 
-43. **Retargeting ads** -- Show ads to people who visited your site but did not convert. 3-5x higher conversion than cold traffic.
+43. **Retargeting ads** -- Show ads to people who visited your site but did not convert. Reported conversion runs high because many would have bought anyway; judge it with a holdout, not against cold traffic.
 
 44. **LinkedIn Ads for B2B** -- Precise targeting by job title, company size, industry. Expensive but high quality leads.
 

@@ -284,7 +284,7 @@ Examples:
 
 | Metric | Benchmark | Action if Below |
 |---|---|---|
-| CTR (Sponsored Content) | 0.4-0.65% | Refresh creative, test new hooks |
+| CTR (Sponsored Content, `landingPageClicks` / impressions) | 0.4-0.65% | Refresh creative, test new hooks. The API's `clicks` also counts likes, comments, shares and follows, which inflates CTR |
 | CTR (InMail) | 3-5% | Rewrite subject line, change sender |
 | Lead Gen Form completion | 10-15% | Reduce form fields, improve offer |
 | Conversion rate (landing page) | 2-5% | Improve landing page alignment |
@@ -293,7 +293,7 @@ Examples:
 ### Weekly Optimization Checklist
 
 1. Pause ads with CTR below 50% of campaign average
-2. Increase bids on high-performing audiences
+2. Increase bids on high-performing prospecting audiences. Judge retargeting (site visitors, form openers, video viewers) on its own line: most of its conversions would have happened anyway, so it always looks best
 3. Refresh creatives every 4-6 weeks (creative fatigue)
 4. Review audience demographics report for insights
 5. Check frequency — over 4x/month = audience fatigue

@@ -163,6 +163,8 @@ POST-SALE                → Expansion & Advocacy
 
 **Recommendation:** Use W-shaped or U-shaped for B2B SaaS. Track both first-touch and last-touch as supplementary views.
 
+Whatever the model, report branded search and retargeting on their own lines. Every touch-based model credits them for demand other channels created, so never move budget into them on attributed results alone; size them with a holdout.
+
 ## B2B SaaS Benchmarks
 
 | Metric | Median | Top Quartile |
