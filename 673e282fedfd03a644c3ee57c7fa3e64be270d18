@@ -1,0 +1,3 @@
+Codex-Review: skipped
+Reason: fixes for /code-review findings; only behavior change is the i18n sitemap example (flatMap per locale + x-default), checked by reading
+Reviewed-At: 2026-12-01T09:05:56Z
