@@ -41,7 +41,7 @@ Check these items:
 | Check | What to look for | Severity |
 |-------|-----------------|----------|
 | robots.txt | Exists, not blocking important pages, allows search engines | Critical |
-| AI crawlers | robots.txt rules for GPTBot, OAI-SearchBot, ChatGPT-User, PerplexityBot, ClaudeBot, Google-Extended match what the site wants (blocking them removes it from AI answers). `llms.txt` is optional and replaces none of these | High |
+| AI crawlers | Search and answer bots (OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot, Claude-User) are allowed: blocking them removes the site from AI answers. Training bots (GPTBot, ClaudeBot, CCBot, Google-Extended) are a separate policy choice and do not decide citations. Fetch a page with each search bot's user agent to catch a CDN or WAF block that robots.txt does not show. `llms.txt` is optional and replaces none of these | High |
 | XML Sitemap | Exists, valid XML, includes all important URLs, no 404s listed | Critical |
 | Canonical tags | Present on all pages, self-referencing, no conflicting canonicals | High |
 | Hreflang tags | Present if multi-language, valid language codes, reciprocal tags | Medium |
@@ -78,7 +78,7 @@ Check these items:
 | Server response time | TTFB < 200ms (good), < 500ms (acceptable) | High |
 | Compression | Gzip or Brotli enabled | Medium |
 | HTTP/2 or HTTP/3 | Modern protocol in use | Low |
-| JavaScript rendering | Content visible without JS (for search engines) | High |
+| JavaScript rendering | Content visible without JS (search engines render late; most AI crawlers do not run JS) | High |
 
 **Scoring:** Same formula as Category 1.
 
