@@ -39,6 +39,7 @@ Check these items:
 | Check | What to look for | Severity |
 |-------|-----------------|----------|
 | robots.txt | Exists, not blocking important pages, allows search engines | Critical |
+| AI crawlers | robots.txt rules for GPTBot, OAI-SearchBot, ChatGPT-User, PerplexityBot, ClaudeBot, Google-Extended match what the site wants (blocking them removes it from AI answers). `llms.txt` is optional and replaces none of these | High |
 | XML Sitemap | Exists, valid XML, includes all important URLs, no 404s listed | Critical |
 | Canonical tags | Present on all pages, self-referencing, no conflicting canonicals | High |
 | Hreflang tags | Present if multi-language, valid language codes, reciprocal tags | Medium |
