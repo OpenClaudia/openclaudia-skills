@@ -43,10 +43,10 @@ curl -s -X POST "https://oauth2.googleapis.com/token" \
 
 ## API Base
 
-Google Ads API uses GAQL (Google Ads Query Language) via REST.
+Google Ads API uses GAQL (Google Ads Query Language) via REST. Versions are retired on a fixed schedule and a retired version returns errors: set `GADS_API_VERSION` (e.g. `v22`) to a supported version from https://developers.google.com/google-ads/api/docs/sunset-dates.
 
 ```
-POST https://googleads.googleapis.com/v17/customers/{CUSTOMER_ID}/googleAds:searchStream
+POST https://googleads.googleapis.com/${GADS_API_VERSION}/customers/{CUSTOMER_ID}/googleAds:searchStream
 ```
 
 Headers:
@@ -65,7 +65,7 @@ Overview of all campaigns with key metrics.
 
 ```bash
 curl -s -X POST \
-  "https://googleads.googleapis.com/v17/customers/${GOOGLE_ADS_CUSTOMER_ID}:searchStream" \
+  "https://googleads.googleapis.com/${GADS_API_VERSION}/customers/${GOOGLE_ADS_CUSTOMER_ID}/googleAds:searchStream" \
   -H "Authorization: Bearer ${GADS_ACCESS_TOKEN}" \
   -H "developer-token: ${GOOGLE_ADS_DEVELOPER_TOKEN}" \
   -H "Content-Type: application/json" \
@@ -105,12 +105,12 @@ See how individual keywords perform.
 
 ```bash
 curl -s -X POST \
-  "https://googleads.googleapis.com/v17/customers/${GOOGLE_ADS_CUSTOMER_ID}:searchStream" \
+  "https://googleads.googleapis.com/${GADS_API_VERSION}/customers/${GOOGLE_ADS_CUSTOMER_ID}/googleAds:searchStream" \
   -H "Authorization: Bearer ${GADS_ACCESS_TOKEN}" \
   -H "developer-token: ${GOOGLE_ADS_DEVELOPER_TOKEN}" \
   -H "Content-Type: application/json" \
   -d '{
-    "query": "SELECT ad_group_criterion.keyword.text, ad_group_criterion.keyword.match_type, ad_group_criterion.quality_info.quality_score, metrics.impressions, metrics.clicks, metrics.ctr, metrics.average_cpc, metrics.cost_micros, metrics.conversions, metrics.conversions_value FROM keyword_view WHERE segments.date DURING LAST_30_DAYS ORDER BY metrics.cost_micros DESC LIMIT 50"
+    "query": "SELECT ad_group.id, ad_group.name, ad_group_criterion.criterion_id, ad_group_criterion.keyword.text, ad_group_criterion.keyword.match_type, ad_group_criterion.quality_info.quality_score, metrics.impressions, metrics.clicks, metrics.ctr, metrics.average_cpc, metrics.cost_micros, metrics.conversions, metrics.conversions_value FROM keyword_view WHERE segments.date DURING LAST_30_DAYS ORDER BY metrics.cost_micros DESC LIMIT 50"
   }'
 ```
 
@@ -118,12 +118,12 @@ curl -s -X POST \
 
 ```bash
 curl -s -X POST \
-  "https://googleads.googleapis.com/v17/customers/${GOOGLE_ADS_CUSTOMER_ID}:searchStream" \
+  "https://googleads.googleapis.com/${GADS_API_VERSION}/customers/${GOOGLE_ADS_CUSTOMER_ID}/googleAds:searchStream" \
   -H "Authorization: Bearer ${GADS_ACCESS_TOKEN}" \
   -H "developer-token: ${GOOGLE_ADS_DEVELOPER_TOKEN}" \
   -H "Content-Type: application/json" \
   -d '{
-    "query": "SELECT ad_group_criterion.keyword.text, ad_group_criterion.quality_info.quality_score, ad_group_criterion.quality_info.creative_quality_score, ad_group_criterion.quality_info.post_click_quality_score, ad_group_criterion.quality_info.search_predicted_ctr, metrics.impressions, metrics.average_cpc FROM keyword_view WHERE ad_group_criterion.quality_info.quality_score IS NOT NULL AND segments.date DURING LAST_30_DAYS ORDER BY ad_group_criterion.quality_info.quality_score ASC LIMIT 50"
+    "query": "SELECT ad_group.id, ad_group.name, ad_group_criterion.criterion_id, ad_group_criterion.keyword.text, ad_group_criterion.quality_info.quality_score, ad_group_criterion.quality_info.creative_quality_score, ad_group_criterion.quality_info.post_click_quality_score, ad_group_criterion.quality_info.search_predicted_ctr, metrics.impressions, metrics.average_cpc FROM keyword_view WHERE ad_group_criterion.quality_info.quality_score IS NOT NULL AND segments.date DURING LAST_30_DAYS ORDER BY ad_group_criterion.quality_info.quality_score ASC LIMIT 50"
   }'
 ```
 
@@ -139,7 +139,7 @@ Quality Score Components:
 
 ```bash
 curl -s -X POST \
-  "https://googleads.googleapis.com/v17/customers/${GOOGLE_ADS_CUSTOMER_ID}:searchStream" \
+  "https://googleads.googleapis.com/${GADS_API_VERSION}/customers/${GOOGLE_ADS_CUSTOMER_ID}/googleAds:searchStream" \
   -H "Authorization: Bearer ${GADS_ACCESS_TOKEN}" \
   -H "developer-token: ${GOOGLE_ADS_DEVELOPER_TOKEN}" \
   -H "Content-Type: application/json" \
@@ -156,7 +156,7 @@ See what users actually searched for (vs. your keywords).
 
 ```bash
 curl -s -X POST \
-  "https://googleads.googleapis.com/v17/customers/${GOOGLE_ADS_CUSTOMER_ID}:searchStream" \
+  "https://googleads.googleapis.com/${GADS_API_VERSION}/customers/${GOOGLE_ADS_CUSTOMER_ID}/googleAds:searchStream" \
   -H "Authorization: Bearer ${GADS_ACCESS_TOKEN}" \
   -H "developer-token: ${GOOGLE_ADS_DEVELOPER_TOKEN}" \
   -H "Content-Type: application/json" \
@@ -176,7 +176,7 @@ Use this to:
 
 ```bash
 curl -s -X POST \
-  "https://googleads.googleapis.com/v17/customers/${GOOGLE_ADS_CUSTOMER_ID}:searchStream" \
+  "https://googleads.googleapis.com/${GADS_API_VERSION}/customers/${GOOGLE_ADS_CUSTOMER_ID}/googleAds:searchStream" \
   -H "Authorization: Bearer ${GADS_ACCESS_TOKEN}" \
   -H "developer-token: ${GOOGLE_ADS_DEVELOPER_TOKEN}" \
   -H "Content-Type: application/json" \
@@ -210,7 +210,7 @@ for batch in data:
 
 ```bash
 curl -s -X POST \
-  "https://googleads.googleapis.com/v17/customers/${GOOGLE_ADS_CUSTOMER_ID}:searchStream" \
+  "https://googleads.googleapis.com/${GADS_API_VERSION}/customers/${GOOGLE_ADS_CUSTOMER_ID}/googleAds:searchStream" \
   -H "Authorization: Bearer ${GADS_ACCESS_TOKEN}" \
   -H "developer-token: ${GOOGLE_ADS_DEVELOPER_TOKEN}" \
   -H "Content-Type: application/json" \
@@ -237,8 +237,8 @@ Use these built-in date ranges in GAQL:
 When asked for a full ads report:
 
 1. **Account Overview**: Total spend, impressions, clicks, conversions, ROAS
-2. **Campaign Performance**: All active campaigns ranked by spend
-3. **Top Keywords**: Top 20 keywords by spend with quality scores
+2. **Campaign Performance**: Every campaign with spend in the period (not only those live today), ranked by spend, split into brand and non-brand search by a brand rule the user supplies. Report each segment's CPA and ROAS on its own line; the account total is context, not a verdict
+3. **Top Keywords**: Top 20 keywords by spend with quality scores, one row per (ad group ID, criterion ID): the same keyword in two ad groups is two rows
 4. **Search Terms**: Top search terms and negative keyword candidates
 5. **Quality Score Distribution**: How many keywords at each QS level
 6. **Conversion Analysis**: Conversions and ROAS by campaign
@@ -273,10 +273,10 @@ When asked for a full ads report:
 
 ### Recommendations
 - **Pause**: Keywords with high spend and zero conversions
-- **Increase Bids**: Keywords with high conversion rate but limited budget
+- **Increase Bids**: Non-brand keywords with high conversion rate but limited budget. Brand keywords convert well because those searchers were already coming
 - **Negative Keywords**: Search terms wasting budget
 - **Quality Score Fixes**: Keywords with QS < 5 and actions to improve
-- **Budget Reallocation**: Shift budget from low-ROAS to high-ROAS campaigns
+- **Budget Reallocation**: Compare ROAS only within a segment (brand vs non-brand search; prospecting vs retargeting for Display, Demand Gen and PMax), each against its own target. Never move budget into brand or retargeting on ROAS alone: most of their conversions would have happened anyway, and brand spend is capped by search volume. Size them with a holdout test
 ```
 
 ---
@@ -295,6 +295,9 @@ When asked for a full ads report:
 - Missing `WHERE segments.date DURING ...` (required for most metric queries)
 - Filtering a date-ranged metric query on status (`!= REMOVED`, `= ENABLED`): status is today's value, so anything paused or removed during the period drops out and totals stop matching billing
 - Forgetting to handle `costMicros` division by 1,000,000
+- Joining or deduplicating on `campaign.name`, `ad_group.name` or keyword text: names repeat and get renamed. Key on IDs
+- Reading `campaign_shared_set` without `campaign_shared_set.status = 'ENABLED'`: removed links still come back as rows
+- A manager-owned portfolio bid strategy is invisible through `bidding_strategy` from the client account. Use `accessible_bidding_strategy`
 - Requesting incompatible resource + segment combinations
 
 ## Tips
