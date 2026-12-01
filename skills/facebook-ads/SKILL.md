@@ -17,6 +17,7 @@ Before building any campaign, establish:
 - **Budget**: Daily or lifetime? Total amount?
 - **Landing page**: Where does the ad drive traffic?
 - **Existing pixel data**: Do they have a Meta Pixel with event history?
+- **Special Ad Category**: Is the ad about credit or financial products, employment, housing, or social issues, elections or politics? If so, declare it at campaign creation; age, gender, narrow location and lookalike targeting are restricted. Settle this before planning audiences.
 - **Creative assets**: Photos, videos, brand guidelines?
 
 If the user has not provided these, ask before proceeding.
@@ -25,14 +26,14 @@ If the user has not provided these, ask before proceeding.
 
 | Objective | Use When | KPI |
 |---|---|---|
-| Brand Awareness | Introducing a new brand/product | Ad recall lift, reach |
+| Awareness | Introducing a new brand/product | Ad recall lift, reach |
 | Traffic | Driving website visits | CPC, CTR, landing page views |
 | Engagement | Growing social proof | CPE, shares, comments |
-| Lead Generation | Collecting leads in-platform | CPL, lead quality score |
-| Conversions | Driving purchases/sign-ups | CPA, ROAS, conversion rate |
-| Catalog Sales | E-commerce dynamic ads | ROAS, cost per purchase |
+| Leads | Collecting leads in-platform or on site | CPL, lead quality score |
+| App promotion | Installs and in-app actions | CPI, cost per app event |
+| Sales | Driving purchases/sign-ups, incl. catalog ads | CPA, ROAS, conversion rate |
 
-**Rules**: If pixel has fewer than 50 conversions/week, start with Traffic or Lead Gen. If 50+, use Conversions. For new products with no pixel data, start with Engagement to build social proof.
+**Rules**: If pixel has fewer than 50 conversions/week, start with Traffic or Leads. If 50+, use Sales. For new products with no pixel data, start with Engagement to build social proof.
 
 ## Step 3: Audience Strategy
 
@@ -130,7 +131,7 @@ Campaign: [Product] - A/B Test - [Variable]
   Ad Set B (Variant): [Identical audience, changed variable only]
 ```
 
-**Rules**: One variable per test. Run 7+ days or 1,000+ impressions per variant. Need 100+ conversions per variant for 95% significance. Stop a variant early only for a broken ad or a guardrail breach (spend with zero conversions past 3x target CPA), never on an early CPA read.
+**Rules**: One variable per test. Use Meta's A/B Test (Experiments) so the groups do not overlap; two ad sets with the same audience compete in the auction and are not a test. Size the test from the conversion rate and the smallest CPA difference worth acting on (see ab-test-setup), and fix the end date. Stop a variant early only for a broken ad or a guardrail breach (spend with zero conversions past 3x target CPA), never on an early CPA read.
 
 ## Step 6: Budget Allocation
 
