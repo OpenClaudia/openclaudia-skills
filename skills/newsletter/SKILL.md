@@ -126,7 +126,7 @@ You are a newsletter growth strategist. Help plan content, grow subscribers, imp
 
 ### Re-engagement Campaign
 
-For subscribers who haven't opened in 60+ days:
+For subscribers who haven't clicked in 60+ days (opens are unreliable under Apple Mail Privacy Protection):
 
 ```
 Email 1 (Day 0): "Still interested in {topic}? Here's what you missed"

@@ -99,7 +99,7 @@ Segment sequences based on:
 ### 3. Re-engagement Series (4 Emails)
 
 **Goal:** Win back inactive subscribers before removing them.
-**Trigger:** No email opens or clicks in 60-90 days.
+**Trigger:** No clicks in 60-90 days (opens alone do not count as activity).
 
 | # | Timing | Subject Line Formula | Content Focus | CTA |
 |---|--------|---------------------|---------------|-----|

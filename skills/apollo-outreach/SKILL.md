@@ -40,6 +40,7 @@ curl -s -X POST "https://api.apollo.io/api/v1/mixed_people/search" \
     "person_titles": ["VP Marketing", "Head of Marketing", "CMO"],
     "organization_num_employees_ranges": ["51,200"],
     "person_locations": ["United States"],
+    "contact_email_status": ["verified"],
     "page": 1,
     "per_page": 10
   }'
@@ -52,6 +53,7 @@ curl -s -X POST "https://api.apollo.io/api/v1/mixed_people/search" \
 - `organization_industry_tag_ids` - Industry filter
 - `organization_num_employees_ranges` - Employee count (e.g., "1,10", "11,50", "51,200", "201,1000", "1001,5000")
 - `q_organization_domains` - Search within specific company domains
+- `contact_email_status` - e.g. `["verified"]`, so enrichment credits are not spent on contacts dropped later
 
 ### Organization Enrichment
 

@@ -229,15 +229,20 @@ function buildAlternates(path: string): Record<string, string> {
     const prefix = locale === 'en' ? '' : `/${locale}`
     alternates[locale] = `${baseUrl}${prefix}${path}`
   }
+  alternates['x-default'] = `${baseUrl}${path}`
   return alternates
 }
 
+// One entry per locale URL, each listing every alternate (itself included)
 export default function sitemap(): MetadataRoute.Sitemap {
-  return pages.map((path) => ({
-    url: `${baseUrl}${path}`,
-    lastModified: new Date(),
-    alternates: { languages: buildAlternates(path) },
-  }))
+  return pages.flatMap((path) => {
+    const languages = buildAlternates(path)
+    return locales.map((locale) => ({
+      url: languages[locale],
+      lastModified: new Date(),
+      alternates: { languages },
+    }))
+  })
 }
 ```
 

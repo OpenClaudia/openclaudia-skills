@@ -81,7 +81,7 @@ Keep the set mostly unbranded: branded prompts always "win" and teach nothing. I
 
 ### Step 3: Query ChatGPT via OpenAI Search API
 
-Use OpenAI's `gpt-4o-search-preview` model with web search enabled:
+Use OpenAI's `gpt-4o-search-preview` model with web search enabled. Run the call below 3 times per query and keep every answer, tagged with its query and run number:
 
 ```bash
 OPENAI_API_KEY from environment variable
@@ -128,14 +128,15 @@ Output a summary table:
 ```
 ## GEO Query Finder Results: [Brand Name]
 
-### Mentioned (X/N queries)
-| Query | Position | Context |
-|-------|----------|---------|
-| ... | #1 | "Brand is the leading..." |
+Overall (all queries x runs): cited X/N answers, recommended Y/N, recommended against Z/N, unsure U/N
 
-### Not Mentioned (Y/N queries)
-| Query | What ChatGPT Recommended Instead |
-|-------|----------------------------------|
+| Query | Cited | Recommended | Listed | Against | Inaccurate | Quote |
+|-------|-------|-------------|--------|---------|------------|-------|
+| ... | 2/3 | 2/3 | 1/3 | 0/3 | 0/3 | "Brand is the leading..." |
+
+### Not Recommended in Any Run
+| Query | Brands Recommended Instead |
+|-------|----------------------------|
 | ... | Competitor A, Competitor B |
 
 ### Recommendations
@@ -147,8 +148,8 @@ Output a summary table:
 ## Rate Limiting
 
 - Run queries sequentially with 1-2 second delays to avoid rate limits
-- Each query costs ~$0.01 via OpenAI API
-- Default: 15-20 queries x 3 runs each (~$0.45-0.60 per run)
+- Each search call costs ~$0.01 via OpenAI API, plus one small judge call per answer
+- Default: 15-20 queries x 3 runs = 45-60 answers, about $0.50-0.70 for the whole check
 
 ## Notes
 

@@ -216,7 +216,7 @@ Score each backlink for toxicity based on these signals:
 - 21-40: Monitor - watch for changes
 - 41-60: Suspicious - investigate further
 - 61-80: Likely toxic - consider disavow
-- 81-100: Toxic - add to disavow list
+- 81-100: Toxic - disavow candidate (only if Step 7's manual-action trigger is present)
 
 ### Step 5: Link Velocity Analysis
 
@@ -327,7 +327,7 @@ domain:{domain2}
 ### Summary
 - **Total toxic links found:** {count}
 - **Toxic referring domains:** {count}
-- **Recommended for disavow:** {count}
+- **Toxic (diagnostic; disavow only with a manual action):** {count}
 
 ### Toxic Links Detail
 | Source URL | Anchor | Toxicity Score | Signals |

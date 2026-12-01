@@ -293,22 +293,22 @@ Every lead magnet needs a dedicated landing page optimized for conversion.
 | SendGrid | API for delivery + contacts API for list management |
 | HubSpot | Forms API or embed form |
 
+**Consent before nurture (both flows):** For EU/UK visitors, a download or a confirmed address is not permission to send marketing. Add a separate, unticked checkbox for the nurture sequence and send pitch emails only to people who ticked it; deliver the file either way. US emails still need an unsubscribe link and a postal address.
+
 ### Double Opt-In Flow
 
 1. User submits email on landing page
 2. Show "Check your email" confirmation page
 3. Send confirmation email with "Confirm your email" button
 4. On confirmation, redirect to download page and deliver lead magnet
-5. Add to email nurture sequence
+5. Add to email nurture sequence (EU/UK: only if the nurture box was ticked)
 
 ### Single Opt-In Flow (Higher Conversion)
-
-**Consent before nurture:** For EU/UK visitors, a download is not permission to send marketing. Add a separate, unticked checkbox for the nurture sequence and send pitch emails only to people who ticked it; deliver the file either way. US emails still need an unsubscribe link and a postal address.
 
 1. User submits email on landing page
 2. Immediately redirect to download/thank-you page
 3. Simultaneously send email with download link (backup delivery)
-4. Add to email nurture sequence
+4. Add to email nurture sequence (EU/UK: only if the nurture box was ticked)
 
 ---
 
