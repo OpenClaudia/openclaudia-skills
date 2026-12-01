@@ -231,7 +231,7 @@ Analyze the `first_seen` and `last_seen` dates to determine:
 - Steady, gradual growth = Natural
 - Correlated with content publishing = Natural
 - Sudden spike then flat = Likely campaign or mention (investigate)
-- Massive spike from low-quality domains = Negative SEO attack (flag immediately)
+- Massive spike from low-quality domains = note it; Google discounts these automatically, so no disavow without a manual action
 - Declining trend = Losing links, need outreach
 
 ### Step 6: Competitor Comparison
@@ -259,7 +259,7 @@ Find domains that link to competitors but not to the target:
 
 ### Step 7: Generate Disavow File
 
-If toxic links are found, generate a Google Disavow file:
+Generate a disavow file only when Search Console > Manual Actions shows "Unnatural links to your site", or the user confirms building paid or scheme links. Otherwise report the toxic list as diagnostic only: Google already ignores spammy links, and a wrong disavow throws away links that help. When the trigger is present, request removal first, log each attempt, and disavow only what remains:
 
 ```
 # Disavow file for {domain}

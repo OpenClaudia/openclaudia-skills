@@ -85,7 +85,7 @@ interface PageData {
 - Public APIs (government data, Wikipedia, industry databases)
 - Web scraping (with permission/robots.txt compliance)
 - User-generated content (reviews, contributions)
-- AI-generated unique analysis per entity
+- AI-written text only on top of real per-entity data; generated prose with no new facts is scaled content abuse under Google's spam policy
 - Licensed data (paid data providers)
 - Internal product data (for SaaS/e-commerce)
 
@@ -139,11 +139,11 @@ Build a template that generates high-quality, unique pages. Critical principle: 
 
 | Check | Requirement | How |
 |-------|------------|-----|
-| Unique content | > 60% of visible text is unique to this page | Dynamic data, unique analysis, UGC |
-| Sufficient depth | > 500 words of substantive content per page | Template sections + dynamic content |
+| Unique content | With the entity name masked, sibling pages are not near-identical; calibrate on a template already indexed and earning | Dynamic data, unique analysis, UGC |
+| Sufficient depth | A minimum count of populated, real data fields per entity (not a word count); entities below it get no page | Template sections + dynamic content |
 | Unique data | At least 2 data points unique to this entity | API data, calculations, aggregations |
 | Useful to visitor | Page answers the searcher's query fully | Match search intent |
-| Not auto-generated feel | Reads naturally, not like a template | Varied sentence structures, context |
+| Not auto-generated feel | Differences come from data, not wording | More real per-entity data; never synonym or sentence-structure spinning |
 | Internal value | Links to and from other relevant pages | Related pages section, breadcrumbs |
 | Visual content | At least 1 unique or relevant image | Maps, charts, entity images |
 

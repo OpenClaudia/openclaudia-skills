@@ -175,7 +175,7 @@ This skill supports the following schema types. When the user asks for schema, d
 ### 3. FAQPage
 
 **Use for:** FAQ sections, Q&A pages
-**Rich result:** Expandable FAQ in search results
+**Rich result:** None for most sites: since 2023 Google shows FAQ results only for authoritative government and health sites. Keep the markup only if it matches visible Q&A.
 
 ```json
 {
@@ -206,7 +206,6 @@ This skill supports the following schema types. When the user asks for schema, d
 - Each `Question` must have exactly one `acceptedAnswer`
 - Answer `text` can include HTML: `<h2>` through `<h6>`, `<br>`, `<ol>`, `<ul>`, `<li>`, `<a>`, `<p>`, `<b>`, `<strong>`, `<i>`, `<em>`
 - Must be visible on the page (not hidden behind tabs/accordions without proper implementation)
-- Google may show up to 3 FAQ rich results per page
 - Do not use for advertising purposes
 
 ---
@@ -214,7 +213,7 @@ This skill supports the following schema types. When the user asks for schema, d
 ### 4. HowTo
 
 **Use for:** Tutorial pages, step-by-step guides, DIY instructions
-**Rich result:** Step-by-step display in search results
+**Rich result:** None. Google retired HowTo rich results in 2023.
 
 ```json
 {
@@ -378,12 +377,6 @@ This skill supports the following schema types. When the user asks for schema, d
       "closes": "14:00"
     }
   ],
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.7",
-    "bestRating": "5",
-    "ratingCount": "312"
-  },
   "areaServed": {
     "@type": "City",
     "name": "San Francisco"
@@ -397,6 +390,7 @@ This skill supports the following schema types. When the user asks for schema, d
 - Use specific subtypes when possible: `Restaurant`, `Dentist`, `LegalService`, `RealEstateAgent`, etc.
 - `geo` coordinates should be accurate to the business location
 - `openingHoursSpecification` must reflect actual business hours
+- No `aggregateRating` or `review` on a business's own LocalBusiness or Organization page (self-serving reviews get no stars), and never copy ratings from G2, Google or Yelp into markup
 
 ---
 

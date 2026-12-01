@@ -241,7 +241,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 }
 ```
 
-**Important**: Generate one canonical URL per page with hreflang alternates, NOT one URL per locale. This prevents duplicate content in search results.
+**Important**: Emit one sitemap entry per locale URL, each listing every alternate (itself included) plus `x-default`; Google ignores hreflang pairs that do not point back at each other. Each locale page's canonical points at itself, never at the English page, or the translation drops out of the index. Translations are not duplicate content.
 
 ## Step 10: Add Language Selector (Optional)
 
