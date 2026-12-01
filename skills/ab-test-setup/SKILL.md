@@ -102,7 +102,7 @@ Test: tone, length, format (paragraphs vs. bullets), emotional angle, proof type
 - Do not peek for first 3-5 days (early results are misleading)
 - Do not stop early unless guardrail metrics violated
 - Monitor for technical issues and tracking accuracy
-- Watch for sample ratio mismatch (SRM): >1% deviation means setup problem
+- Check for sample ratio mismatch (SRM) with a chi-squared test on the assignment counts; p < 0.001 means a setup problem. An SRM with no found cause means discard the test, never reweight it. At low volume, also inspect the assignment code, since the test has little power
 - Do not add variants mid-test
 
 ### Post-Test Analysis
