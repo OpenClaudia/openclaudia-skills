@@ -182,7 +182,7 @@ Industry averages:
 | DKIM signing | Cryptographic signature preventing spoofing |
 | DMARC policy | Tells receivers what to do with failed auth |
 | Custom sending domain | Avoid shared IP reputation issues |
-| Sunset inactive subscribers | Remove non-openers after 90 days |
+| Sunset inactive subscribers | Remove subscribers with no clicks in 90+ days after a re-engagement email (opens are inflated by Apple Mail Privacy Protection) |
 
 ### Avoid Spam Filters
 

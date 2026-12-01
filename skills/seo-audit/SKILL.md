@@ -49,7 +49,7 @@ Check these items:
 | URL structure | Clean slugs, no excessive parameters, logical hierarchy | Medium |
 | Redirect chains | No chains longer than 2 hops, no redirect loops | High |
 | 404 pages | Custom 404, no soft 404s, broken internal links | Medium |
-| Pagination | rel=prev/next or proper infinite scroll handling | Low |
+| Pagination | Each paginated page has its own self-canonical URL with crawlable links; infinite scroll has paginated fallback URLs (Google ignores rel=prev/next) | Low |
 | Crawl depth | Important pages within 3 clicks of homepage | Medium |
 
 **Scoring formula:**
@@ -69,7 +69,7 @@ Check these items:
 | HTTPS | Site uses HTTPS, no mixed content, proper redirects from HTTP | Critical |
 | Mobile-friendliness | Responsive design, viewport meta tag, no horizontal scroll, tap targets 48px+ | Critical |
 | Core Web Vitals - LCP | Largest Contentful Paint < 2.5s (good), < 4s (needs improvement) | High |
-| Core Web Vitals - FID/INP | First Input Delay < 100ms / Interaction to Next Paint < 200ms | High |
+| Core Web Vitals - INP | Interaction to Next Paint < 200ms (INP replaced FID in March 2024) | High |
 | Core Web Vitals - CLS | Cumulative Layout Shift < 0.1 (good), < 0.25 (needs improvement) | High |
 | Page speed - mobile | Performance score > 90 (good), > 50 (needs improvement) | High |
 | Page speed - desktop | Performance score > 90 (good), > 50 (needs improvement) | Medium |

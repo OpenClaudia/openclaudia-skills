@@ -193,6 +193,6 @@ When comparing channels, present:
 
 - The YouTube Data API has a daily quota of 10,000 units. Each search costs 100 units. Each video/channel lookup costs 1-3 units. Be efficient with API calls.
 - Batch video IDs in single requests (up to 50 per call) to conserve quota.
-- Subscriber counts below 1,000 are hidden by YouTube. The API returns 0 in these cases.
+- The API rounds subscriber counts down to three significant figures, and omits them when the channel hides its count (`hiddenSubscriberCount: true`).
 - `likeCount` may not be available if the creator has hidden likes.
 - API results are public data only. For private analytics (watch time, CTR, audience retention), the channel owner needs YouTube Studio or YouTube Analytics API with OAuth.

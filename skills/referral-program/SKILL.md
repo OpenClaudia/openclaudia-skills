@@ -103,7 +103,7 @@ With 1,000 initial users:
 - Cycle 1: 1,000 * 0.75 = 750 new users
 - Cycle 2: 750 * 0.75 = 563 new users
 - Cycle 3: 563 * 0.75 = 422 new users
-- Total after 10 cycles: ~3,570 additional users from referrals
+- Total after 10 cycles: ~2,830 additional users from referrals (limit as cycles grow: 1,000 x K / (1 - K) = 3,000)
 ```
 
 ### Viral Cycle Time
@@ -279,7 +279,7 @@ The page a referred user sees when they click the referral link.
 
 ### Fraud Prevention
 
-- [ ] Block self-referrals (same IP, same device, same email domain)
+- [ ] Block self-referrals (same device, same payment method, same exact email); flag shared IP for review rather than blocking, and never block on a shared domain like gmail.com or a company domain
 - [ ] Require activation action before reward (not just signup)
 - [ ] Set daily/weekly referral limits per user
 - [ ] Flag suspicious patterns (bulk signups from same IP range)

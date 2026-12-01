@@ -67,7 +67,7 @@ Segment sequences based on:
 - **Behavior** - Pages visited, features used, emails opened, links clicked.
 - **Demographics** - Industry, company size, role, location.
 - **Lifecycle stage** - New lead, trial user, paying customer, churned user.
-- **Engagement level** - Active (opened in 30 days), Inactive (no opens in 60+ days).
+- **Engagement level** - Active (clicked in 30 days), Inactive (no clicks in 60+ days). Opens are inflated by Apple Mail Privacy Protection, so they cannot mark anyone active.
 - **Source** - How did they enter the sequence? Organic, paid, referral, event.
 
 ## Sequence Templates

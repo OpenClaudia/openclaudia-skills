@@ -174,7 +174,7 @@ Whatever the model, report branded search and retargeting on their own lines. Ev
 | MQL → SQL conversion | 20-30% | 40%+ |
 | SQL → Opportunity | 40-60% | 70%+ |
 | Opportunity → Closed Won | 15-25% | 30%+ |
-| Overall Lead → Customer | 1-3% | 5%+ |
+| Overall Lead → Customer | 0.2-1% | ~3% |
 | CAC payback period | 12-18 months | <12 months |
 | LTV:CAC ratio | 3:1 | 5:1+ |
 
