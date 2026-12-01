@@ -56,6 +56,7 @@ Then open the PDF and visually verify (traffic cards, trend deltas, source highl
 - Says **"not yet cited in AI answers"**, never "not indexed" — LLM Mentions verifies AI citations, not Google indexation.
 - Traffic is labelled **modelled estimates** (DataForSEO), not measured analytics.
 - Never promise future AI citations in client-facing docs — citations are an emergent outcome of content quality, not a deliverable you can guarantee.
+- A citation is not a recommendation: a page can be cited while the answer recommends competitors. Read the cited answers and report which ones recommend the brand, not only the cited count.
 
 ## Notes
 

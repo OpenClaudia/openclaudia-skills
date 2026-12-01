@@ -112,7 +112,7 @@ Establish: user's product, industry/vertical, target audience, known competitors
 
 ### Discovery Methods
 
-Google "[category]" (ads + organic top 10), G2/Capterra "Compare" pages, Reddit/Twitter "[competitor] alternative", customer interviews, job postings, funding announcements, SEMrush "Competing Domains" report.
+Google "[category]" (ads + organic top 10), G2/Capterra "Compare" pages, Reddit/Twitter "[competitor] alternative", customer interviews, job postings, funding announcements, SEMrush "Competing Domains" report. Also ask the category's 5-10 buyer prompts in ChatGPT, Perplexity and Google AI Mode (a few runs each) and list the brands the answers name: AI-answer competitors often differ from SERP competitors.
 
 ## Step 3: SEO Analysis
 

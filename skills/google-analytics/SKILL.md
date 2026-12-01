@@ -142,6 +142,16 @@ curl -s -X POST \
 | `sessionCampaignName` | UTM campaign name |
 | `firstUserSource` | First-touch attribution source |
 
+### AI assistant referrals
+
+GA4 files most AI traffic under Referral or Direct. Report it separately with `sessionSource` + `landingPage` and an exact host list (add new hosts you see in `sessionSource`):
+
+```json
+"dimensionFilter": {"filter": {"fieldName": "sessionSource", "inListFilter": {"values": ["chatgpt.com", "perplexity.ai", "gemini.google.com", "copilot.microsoft.com", "claude.ai", "chat.deepseek.com"]}}}
+```
+
+Read the total as a floor: many people who saw a brand in an AI answer arrive later through branded search or direct.
+
 ---
 
 ## 3. Top Pages Report

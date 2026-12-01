@@ -77,6 +77,8 @@ Generate 15-20 long-tail queries across these categories:
 
 Avoid generic queries where dominant players will always win.
 
+Keep the set mostly unbranded: branded prompts always "win" and teach nothing. If the brand sells in more than one market, split the set by market, write each market's queries in the language its buyers use (not a translation of the English set), and run them with that market's location.
+
 ### Step 3: Query ChatGPT via OpenAI Search API
 
 Use OpenAI's `gpt-4o-search-preview` model with web search enabled:
@@ -109,15 +111,15 @@ req = urllib.request.Request(
 resp = urllib.request.urlopen(req, context=ssl.create_default_context(), timeout=45)
 result = json.loads(resp.read())
 answer = result["choices"][0]["message"]["content"]
+cited_urls = [a["url_citation"]["url"] for a in result["choices"][0]["message"].get("annotations", []) if a.get("type") == "url_citation"]
 ```
 
 ### Step 4: Check Mentions
 
-For each query, check if the brand name (or known aliases) appears in ChatGPT's response:
-- Check case-insensitive match
-- Check variations (with/without spaces, dots, hyphens)
-- If mentioned, extract the surrounding context (200 chars around the mention)
-- Note the position (is it #1 recommended? listed among many? mentioned in passing?)
+Record citation and mention separately: an answer can name the brand without linking it, or link it without naming it.
+- **Cited:** parse each URL in `cited_urls` with a URL parser and compare its host to the brand's domains (same host or a subdomain).
+- **Mentioned, and how:** give an LLM the answer text, the brand name, its aliases and a one-line product description. Ask for JSON `{rung, accurate, quote}`, where `rung` is `not_named`, `listed`, `recommended`, `recommended_against` or `unsure`, and `accurate` says whether the answer describes the product correctly. It answers `unsure` rather than guess when a name could belong to another company. Never decide this by substring or pattern matching: short brand names collide with other companies and common words.
+- Keep a row for every query, misses included, so every rate has a real denominator.
 
 ### Step 5: Report Results
 
@@ -138,7 +140,7 @@ Output a summary table:
 
 ### Recommendations
 - Queries where brand is ALREADY mentioned: create more authoritative content to maintain/improve position
-- Queries where brand is NOT mentioned but SHOULD be: these are content gaps — create targeted pages
+- Queries where brand is NOT mentioned but SHOULD be: open the pages the answer cited. If a third-party page (review site, forum thread, listicle) carries the answer, earning a place there usually beats a new page. If owned content is missing, prefer pages only the brand can publish (product, docs, pricing, original data). Never publish one page per query
 - Queries to AVOID: too generic, dominated by big players, not worth the effort
 ```
 
@@ -146,11 +148,11 @@ Output a summary table:
 
 - Run queries sequentially with 1-2 second delays to avoid rate limits
 - Each query costs ~$0.01 via OpenAI API
-- Default: 15-20 queries per run (~$0.15-0.20 per run)
+- Default: 15-20 queries x 3 runs each (~$0.45-0.60 per run)
 
 ## Notes
 
 - Results reflect ChatGPT with web search enabled (grounded in real-time web results)
-- Results may vary slightly between runs due to search freshness
+- One answer is an anecdote: the same query names different brands from run to run. Run each query 3 times, report rates with n (`recommended 2/3`), and pool rates across the query set rather than reading one query
 - This tests ChatGPT specifically — Gemini and Copilot may give different results
 - For ongoing monitoring, consider scheduling periodic runs to track visibility changes over time
