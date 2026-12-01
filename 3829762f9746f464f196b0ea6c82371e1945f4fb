@@ -1,0 +1,4 @@
+Codex-Review: passed
+Reviewer: OpenAI Codex CLI (gpt-6-astra, ops/ads/analytics/testing half); Claude Code /code-review medium (content/SEO/GEO half, after Codex hit model capacity)
+Reviewed-At: 2026-12-01T09:05:56Z
+Fixed: 4 Codex findings in 732b7c9; 10 /code-review consistency findings in 673e282
