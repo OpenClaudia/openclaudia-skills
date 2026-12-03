@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>The open-source marketing toolkit for AI coding agents.</strong><br/>
-  78 modular skills that turn your AI coding agent into a full marketing department.
+  79 modular skills that turn your AI coding agent into a full marketing department.
 </p>
 
 <p align="center">
@@ -40,7 +40,7 @@ Most AI marketing tools charge **$50–300/month** for a chat box that gives you
 **Prerequisites:** [Claude Code](https://docs.anthropic.com/en/docs/claude-code) installed and authenticated.
 
 ```bash
-# Install all 78 marketing skills
+# Install all 79 marketing skills
 npx openclaudia install --all
 
 # Or install specific skills
@@ -96,6 +96,7 @@ cp -r skills/seo-audit .claude/skills/         # project-level
 | `ahrefs-research` | Ahrefs Python SDK for backlinks, keywords, domain ratings, and traffic |
 | `geo-query-finder` | Find which ChatGPT search queries mention a brand (GEO visibility) |
 | `geo-difficulty` | Score keyword ranking difficulty for the AI-search era (page-level UR + AI Overview signal) |
+| `domain-authority-check` | Compare domain authority, global rank and referring domains for up to 10 sites, plus one site's link profile (free, no API key) |
 
 ### Content Writing
 | Skill | Description |
