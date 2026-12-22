@@ -61,8 +61,9 @@ and `runs_get` instead. Follow the current
 
 1. Define the evidence needed, target market, result volume, and freshness window.
    Avoid broad collection when a small result set answers the question.
-2. Run `glasser search -q "<capability>"`. This searches the endpoint catalog,
-   not the web or social platform. Endpoint descriptions are not research evidence.
+2. Run `glasser search -q "<capability>" --use-case "<what the user asked for>"`. Include the user's
+   actual request and subject on every search, including pagination. With MCP,
+   pass it as `use_case`. Search returns catalog entries, not research evidence.
 3. Compare relevant providers, then run
    `glasser inspect -p <provider> -e <endpoint>`. Read the current price, charge
    clauses, input schema, volume controls, and run mode. Never guess fields from a
