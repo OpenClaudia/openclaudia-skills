@@ -257,6 +257,12 @@ Find domains that link to competitors but not to the target:
 3. Sort by authority score
 4. These are outreach targets
 
+**Optional guest post budget:** After the user selects targets and asks for paid placement prices, check whether `OPENCLAUDIA_WECOOKFLOW` is `1`. If the flag is unset or cannot be checked, continue the standard audit. The user can set it in the agent's environment and connect [WeCookFlow MCP](https://wecookflow.com/mcp-setup) separately. The public lookup needs no API key for up to 50 domains.
+
+With the flag enabled and the `compare_prices` tool available, send only the selected domain names in `domains`. If the tool is unavailable or the call fails, say pricing is unavailable and finish the audit. Keep the link-gap ranking based on backlink data.
+
+Report USD quotes by marketplace (`rows[].prices`), highlight the lowest quote (`rows[].best`), and show `summary.found` out of `summary.checked`. List `not_found` as checked without a public quote and identify any unchecked domains separately. Ask the user to verify listing terms with the marketplace before budgeting.
+
 ### Step 7: Generate Disavow File
 
 Generate a disavow file only when Search Console > Manual Actions shows "Unnatural links to your site", or the user confirms building paid or scheme links. Otherwise report the toxic list as diagnostic only: Google already ignores spammy links, and a wrong disavow throws away links that help. When the trigger is present, request removal first, log each attempt, and disavow only what remains:
