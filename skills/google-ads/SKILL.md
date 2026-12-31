@@ -215,7 +215,7 @@ Quality Score is determined by three factors. Optimize each:
 | Maximize revenue | Target ROAS | E-commerce with accurate conversion values |
 | Grow traffic | Maximize Clicks | New campaigns, brand awareness |
 | Top placement | Target Impression Share | Brand campaigns, competitive defense |
-| Manual control | Enhanced CPC | Low budget, learning phase |
+| Manual control | Manual CPC | Low budget, learning phase |
 | Full automation | Maximize Conversions | Sufficient conversion data, flexible CPA |
 
 ### Bidding Best Practices
